@@ -760,6 +760,70 @@ input:focus-visible + label {
     background: linear-gradient(180deg, #f3fafb 0%, #ffffff 100%);
 }
 
+/* Traditional Oromo Foods Subsection */
+.oromo-food-block {
+    margin-top: 3.25rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.oromo-food-header {
+    max-width: 720px;
+    margin-bottom: 1.75rem;
+}
+
+.oromo-food-header h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--lake-deep);
+    margin-bottom: 0.5rem;
+}
+
+.oromo-food-header p {
+    color: var(--ink-secondary);
+    font-size: 1.02rem;
+}
+
+.oromo-food-media {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.oromo-food-card {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--sand-accent);
+    border-radius: var(--radius-sm);
+    padding: 1.2rem 1.3rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.oromo-food-card h4 {
+    font-family: var(--font-heading);
+    font-size: 1.14rem;
+    color: var(--lake-deep);
+    margin-bottom: 0.4rem;
+}
+
+.oromo-food-card p {
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+}
+
+.oromo-origin-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #7c4d12;
+    background: #f5ebd9;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.45rem;
+}
+
 /* =========================================================
    BISHOFTU INTERNATIONAL AIRPORT SECTION
    ========================================================= */
@@ -915,6 +979,161 @@ input:focus-visible + label {
     padding: 0.65rem 0.25rem 0.2rem;
     font-size: 0.87rem;
     color: var(--ink-secondary);
+}
+
+.gallery-zoom-link {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.zoom-pill {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    z-index: 3;
+    background: rgba(8, 32, 50, 0.82);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(4px);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.gallery-zoom-link:hover .zoom-pill,
+.gallery-zoom-link:focus-visible .zoom-pill {
+    background: var(--teal-primary);
+    transform: translateY(-2px);
+}
+
+/* Pure-CSS :target Lightbox for Large Gallery View */
+.lb-anchor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.lightbox:target {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 20, 32, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+.lightbox-dialog {
+    position: relative;
+    z-index: 2;
+    max-width: min(1040px, 95vw);
+    max-height: 92vh;
+    background: #0d2536;
+    color: var(--ink-on-dark);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(8, 32, 50, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-close:hover {
+    background: var(--teal-primary);
+}
+
+.lightbox-dialog img {
+    max-width: 100%;
+    max-height: 74vh;
+    width: auto;
+    margin-inline: auto;
+    border-radius: var(--radius-sm);
+    object-fit: contain;
+    background: #06131d;
+}
+
+.lightbox-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding: 0.25rem 0.35rem 0.15rem;
+}
+
+.lightbox-caption {
+    font-size: 0.94rem;
+    color: rgba(247, 244, 238, 0.92);
+    max-width: 68ch;
+}
+
+.lightbox-nav {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.lightbox-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lightbox-btn:hover {
+    background: var(--teal-primary);
+    border-color: var(--teal-primary);
 }
 
 #cat-city:checked ~ .gallery-grid .gallery-item:not([data-category="city"]),
@@ -1075,6 +1294,8 @@ input:focus-visible + label {
     .cards-2,
     .cards-attractions,
     .cards-food,
+    .oromo-food-media,
+    .oromo-food-grid,
     .gallery-grid,
     .visit-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1123,6 +1344,7 @@ input:focus-visible + label {
     .cards-3,
     .cards-attractions,
     .cards-food,
+    .oromo-food-grid,
     .gallery-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
