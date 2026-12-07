@@ -65,7 +65,7 @@ a {
 a:focus-visible,
 label:focus-visible,
 summary:focus-visible,
-input:focus-visible + label {
+input:focus-visible+label {
     outline: 3px solid var(--sand-accent);
     outline-offset: 3px;
 }
@@ -203,24 +203,24 @@ input:focus-visible + label {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-#mobile-menu:target ~ .site-nav .nav-links {
+#mobile-menu:target~.site-nav .nav-links {
     display: flex;
 }
 
-#mobile-menu:target ~ .site-nav .nav-toggle-open {
+#mobile-menu:target~.site-nav .nav-toggle-open {
     display: none;
 }
 
-#mobile-menu:target ~ .site-nav .nav-toggle-close {
+#mobile-menu:target~.site-nav .nav-toggle-close {
     display: flex;
 }
 
 .nav-links a {
     display: block;
-    padding: 0.5rem 0.7rem;
+    padding: 0.45rem 0.58rem;
     text-decoration: none;
     color: var(--ink-on-dark);
-    font-size: 0.92rem;
+    font-size: 0.89rem;
     font-weight: 500;
     border-radius: 8px;
     white-space: nowrap;
@@ -959,12 +959,12 @@ input:focus-visible + label {
     color: var(--teal-primary);
 }
 
-#cat-all:checked ~ .filter-bar label[for="cat-all"],
-#cat-city:checked ~ .filter-bar label[for="cat-city"],
-#cat-lakes:checked ~ .filter-bar label[for="cat-lakes"],
-#cat-culture:checked ~ .filter-bar label[for="cat-culture"],
-#cat-food:checked ~ .filter-bar label[for="cat-food"],
-#cat-nature:checked ~ .filter-bar label[for="cat-nature"] {
+#cat-all:checked~.filter-bar label[for="cat-all"],
+#cat-city:checked~.filter-bar label[for="cat-city"],
+#cat-lakes:checked~.filter-bar label[for="cat-lakes"],
+#cat-culture:checked~.filter-bar label[for="cat-culture"],
+#cat-food:checked~.filter-bar label[for="cat-food"],
+#cat-nature:checked~.filter-bar label[for="cat-nature"] {
     background: var(--lake-deep);
     color: #ffffff;
     border-color: var(--lake-deep);
@@ -1144,11 +1144,11 @@ input:focus-visible + label {
     border-color: var(--teal-primary);
 }
 
-#cat-city:checked ~ .gallery-grid .gallery-item:not([data-category="city"]),
-#cat-lakes:checked ~ .gallery-grid .gallery-item:not([data-category="lakes"]),
-#cat-culture:checked ~ .gallery-grid .gallery-item:not([data-category="culture"]),
-#cat-food:checked ~ .gallery-grid .gallery-item:not([data-category="food"]),
-#cat-nature:checked ~ .gallery-grid .gallery-item:not([data-category="nature"]) {
+#cat-city:checked~.gallery-grid .gallery-item:not([data-category="city"]),
+#cat-lakes:checked~.gallery-grid .gallery-item:not([data-category="lakes"]),
+#cat-culture:checked~.gallery-grid .gallery-item:not([data-category="culture"]),
+#cat-food:checked~.gallery-grid .gallery-item:not([data-category="food"]),
+#cat-nature:checked~.gallery-grid .gallery-item:not([data-category="nature"]) {
     display: none;
 }
 
@@ -1194,6 +1194,74 @@ input:focus-visible + label {
 
 .resource-links a:hover {
     text-decoration: underline;
+}
+
+/* =========================================================
+   CONTACT ME SECTION
+   ========================================================= */
+.contact-grid {
+    display: grid;
+    gap: 1.35rem;
+}
+
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-top: 4px solid var(--teal-primary);
+    border-radius: var(--radius-md);
+    padding: 1.45rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #dff2f5;
+    color: var(--teal-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.25rem;
+}
+
+.contact-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.contact-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: var(--lake-deep);
+}
+
+.contact-value {
+    font-size: 0.96rem;
+    word-break: break-word;
+}
+
+.contact-value a {
+    font-weight: 600;
+    color: var(--teal-primary);
+    text-decoration: none;
+}
+
+.contact-value a:hover {
+    text-decoration: underline;
+}
+
+.powered-by strong {
+    color: var(--sand-warm);
 }
 
 /* =========================================================
@@ -1299,13 +1367,15 @@ input:focus-visible + label {
    RESPONSIVE BREAKPOINTS (Mobile-First)
    ========================================================= */
 @media (min-width: 680px) {
+
     .cards-2,
     .cards-attractions,
     .cards-food,
     .oromo-food-media,
     .oromo-food-grid,
     .gallery-grid,
-    .visit-grid {
+    .visit-grid,
+    .contact-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -1326,8 +1396,9 @@ input:focus-visible + label {
 }
 
 @media (min-width: 960px) {
+
     .nav-toggle-btn,
-    #mobile-menu:target ~ .site-nav .nav-toggle-btn {
+    #mobile-menu:target~.site-nav .nav-toggle-btn {
         display: none;
     }
 
@@ -1364,7 +1435,8 @@ input:focus-visible + label {
         grid-template-columns: 1.05fr 0.95fr;
     }
 
-    .visit-grid {
+    .visit-grid,
+    .contact-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
