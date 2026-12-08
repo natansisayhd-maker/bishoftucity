@@ -833,8 +833,43 @@ input:focus-visible+label {
 }
 
 /* =========================================================
-   BISHOFTU INTERNATIONAL AIRPORT SECTION
+   NATIONAL & STRATEGIC INSTITUTIONS SECTION
    ========================================================= */
+.institutions-stack {
+    display: grid;
+    gap: 2.25rem;
+}
+
+.institution-block {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: clamp(1.35rem, 3vw, 2rem);
+    box-shadow: var(--shadow-sm);
+}
+
+.institution-block-head {
+    margin-bottom: 1.25rem;
+}
+
+.institution-block-head h3 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.38rem, 2.6vw, 1.75rem);
+    color: var(--lake-deep);
+    margin-top: 0.25rem;
+}
+
+.institution-block .airport-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: start;
+}
+
+.institution-block .spec-item {
+    background: var(--bg-canvas);
+    box-shadow: none;
+}
+
 .airport-grid {
     display: grid;
     gap: 2rem;
